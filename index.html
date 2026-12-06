@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math_Revison-Built_by_rhys — Year 7 Maths Trainer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--text); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    header span { font-size: 0.85rem; color: #cbd5e1; }
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 20px; }
+    nav button { background: transparent; border: 1px solid transparent; padding: 9px 14px; border-radius: 6px; font-weight: 600; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
+    nav button:hover { background: #f1f5f9; color: var(--text); }
+    nav button.active { background: var(--primary); color: #fff; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 16px 40px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 18px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, input[type="text"], input[type="password"] { padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; background: #fff; color: var(--text); }
+    select { max-width: 100%; }
+    button.btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    button.btn:hover { background: var(--primary-hover); }
+    button.btn-sec { background: #e2e8f0; color: var(--text); border: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    button.btn-sec:hover { background: #cbd5e1; }
+    button.btn-danger { background: #dc2626; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    button.btn-danger:hover { background: #b91c1c; }
+    .badge { display: inline-block; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+    .stat-bar { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; font-size: 0.95rem; background: #f1f5f9; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+    .question-box { font-size: 1.2rem; font-weight: 600; margin: 14px 0 18px; }
+    .answer-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .answer-row input { flex: 1; min-width: 200px; font-size: 1.05rem; }
+    .feedback { padding: 14px 16px; border-radius: 6px; margin-top: 12px; display: none; }
+    .feedback.correct { display: block; background: var(--success-bg); color: var(--success-text); border: 1px solid #86efac; }
+    .feedback.wrong { display: block; background: var(--error-bg); color: var(--error-text); border: 1px solid #fca5a5; }
+    .hint-text { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    table.tt { border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; width: 100%; max-width: 460px; }
+    table.tt th, table.tt td { border: 1px solid var(--border); padding: 6px 10px; text-align: center; }
+    table.tt th { background: #f1f5f9; }
+
+    /* Mistakes Log */
+    .mistake-card { border: 1px solid #fca5a5; background: #fff5f5; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+    .mistake-steps { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 8px; white-space: pre-line; font-size: 0.95rem; }
+
+    /* Flashcards */
+    .flashcard-wrap { perspective: 1000px; margin: 18px 0; }
+    .flashcard { min-height: 240px; border: 2px solid var(--primary); border-radius: 10px; background: #fff; padding: 28px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: background 0.2s; }
+    .flashcard.flipped { background: #eff6ff; border-color: #1e40af; }
+    .fc-side { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+    .fc-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 10px; }
+    .fc-body { font-size: 1.05rem; max-width: 650px; }
+
+    /* AI Tutor Chat */
+    .chat-box { height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; padding: 14px; background: #f8fafc; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; white-space: pre-line; }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
+    .chip:hover { background: #cbd5e1; }
+    .review-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .review-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Math_Revison-Built_by_rhys</h1>
+    <span>Year 7 Non-Calculator Revision • 16 Sparx Topics</span>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showPage('practice', this)">1. Practice</button>
+    <button onclick="showPage('quiz', this)">2. Quick Quiz</button>
+    <button onclick="showPage('mistakes', this)">3. Mistakes Log (<span id="mistakeCount">0</span>)</button>
+    <button onclick="showPage('flashcards', this)">4. Flashcards</button>
+    <button onclick="showPage('tutor', this)">5. Maths Tutor</button>
+  </nav>
+
+  <main>
+    <!-- PAGE 1: UNLIMITED PRACTICE -->
+    <section id="practice" class="page active">
+      <div class="panel">
+        <div class="controls">
+          <div class="row">
+            <label for="topicSelect"><strong>Topic:</strong></label>
+            <select id="topicSelect" onchange="loadPracticeQuestion()"></select>
+          </div>
+          <div class="row">
+            <button class="btn-sec" onclick="resetPracticeTimer()">Reset Timer</button>
+            <button class="btn-sec" onclick="resetPracticeQuestions()">Reset Score</button>
+          </div>
+        </div>
+
+        <div class="stat-bar">
+          <div>Timer: <span id="pTimer">00:00</span></div>
+          <div>Score: <span id="pScore">0</span> / <span id="pTotal">0</span></div>
+          <div>Streak: <span id="pStreak">0</span></div>
+        </div>
+
+        <div id="pTopicBadge" class="badge"></div>
+        <div id="pQuestion" class="question-box"></div>
+        <div class="hint-text" id="pFormatHint"></div>
+
+        <div class="answer-row" style="margin-top:12px;">
+          <input type="text" id="pAnswer" placeholder="Type your answer here..." onkeydown="if(event.key==='Enter') checkPracticeAnswer()" />
+          <button class="btn" id="pSubmitBtn" onclick="checkPracticeAnswer()">Check Answer</button>
+          <button class="btn-sec" onclick="loadPracticeQuestion()">Next Question &rarr;</button>
+        </div>
+
+        <div id="pFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: TIMED QUICK QUIZ -->
+    <section id="quiz" class="page">
+      <div class="panel" id="quizSetup">
+        <h2 style="margin-top:0;">Timed Quick Quiz</h2>
+        <p style="color:var(--muted);">Cycles through all 16 Year 7 Maths test topics under exam conditions (no calculator!).</p>
+        <div class="row" style="margin:16px 0;">
+          <label><strong>Time Limit:</strong>
+            <select id="qTimeLimit">
+              <option value="300">5 Minutes (Sprint)</option>
+              <option value="600" selected>10 Minutes (Quick Quiz)</option>
+              <option value="900">15 Minutes (Standard)</option>
+              <option value="3000">50 Minutes (Full Test Time)</option>
+            </select>
+          </label>
+          <label><strong>Questions:</strong>
+            <select id="qCount">
+              <option value="8">8 Mixed Questions</option>
+              <option value="16" selected>16 Questions (All 16 Topics)</option>
+              <option value="20">20 Mixed Questions</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn" onclick="startQuiz()">Start Timed Quiz</button>
+      </div>
+
+      <div class="panel" id="quizActive" style="display:none;">
+        <div class="controls">
+          <div class="stat-bar" style="margin-bottom:0; flex:1;">
+            <div>Time Left: <span id="qTimer">10:00</span></div>
+            <div>Question: <span id="qProgress">1 / 16</span></div>
+          </div>
+          <button class="btn-danger" onclick="resetQuiz()">Restart Quiz &amp; Timer</button>
+        </div>
+
+        <div id="qBadge" class="badge" style="margin-top:14px;"></div>
+        <div id="qText" class="question-box"></div>
+        <div class="hint-text" id="qFormatHint"></div>
+
+        <div class="answer-row" style="margin-top:12px;">
+          <input type="text" id="qInput" placeholder="Enter your answer..." onkeydown="if(event.key==='Enter') submitQuizQuestion()" />
+          <button class="btn" onclick="submitQuizQuestion()">Save &amp; Next &rarr;</button>
+          <button class="btn-sec" onclick="skipQuizQuestion()">Skip</button>
+        </div>
+      </div>
+
+      <div class="panel" id="quizResults" style="display:none;">
+        <div class="controls">
+          <h2 style="margin:0;">Quiz Complete!</h2>
+          <button class="btn" onclick="resetQuiz()">Start New Quiz</button>
+        </div>
+        <div class="stat-bar" id="qSummaryBar"></div>
+        <div id="qReviewList"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: MISTAKES LOG -->
+    <section id="mistakes" class="page">
+      <div class="panel">
+        <div class="controls">
+          <div>
+            <h2 style="margin:0; font-size:1.2rem;">Mistakes Log — How To Do It</h2>
+            <span style="font-size:0.85rem; color:var(--muted);">Every question you get wrong in Practice or Quick Quiz is saved here with the step-by-step method.</span>
+          </div>
+          <button class="btn-danger" onclick="clearAllMistakes()">Clear All</button>
+        </div>
+        <div id="mistakesList"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: FLASHCARDS -->
+    <section id="flashcards" class="page">
+      <div class="panel">
+        <div class="controls">
+          <div class="row">
+            <strong>Progress: <span id="fcKnownCount">0</span> / 16 Known</strong>
+            <select id="fcFilter" onchange="renderFlashcard()">
+              <option value="all">Show All 16 Cards</option>
+              <option value="learning">Show Still Learning Only</option>
+            </select>
+          </div>
+          <div class="row">
+            <button class="btn-sec" onclick="shuffleFlashcards()">Shuffle</button>
+            <button class="btn-sec" onclick="resetFlashcards()">Reset Known</button>
+          </div>
+        </div>
+
+        <div class="flashcard-wrap">
+          <div id="flashcardEl" class="flashcard" onclick="flipCard()">
+            <div class="fc-side" id="fcSideLabel">FRONT (Click to Flip)</div>
+            <div class="badge" id="fcBadge"></div>
+            <div class="fc-title" id="fcTitle"></div>
+            <div class="fc-body" id="fcBody"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-sec" onclick="prevCard()">&larr; Previous</button>
+          <div class="row">
+            <button class="btn" onclick="flipCard()">Flip Card</button>
+            <button class="btn-sec" id="fcMarkBtn" onclick="toggleKnown()">Mark as Known</button>
+          </div>
+          <button class="btn-sec" onclick="nextCard()">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: MATHS TUTOR -->
+    <section id="tutor" class="page">
+      <div class="panel">
+        <div class="controls" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">Year 7 Maths Tutor (Maths Topics Only)</h2>
+            <span style="font-size:0.85rem; color:var(--muted);">Answers questions on your 16 revision topics only — ignores unrelated questions.</span>
+          </div>
+          <button class="btn-sec" onclick="toggleApiBox()">Gemini API Settings</button>
+        </div>
+
+        <div id="apiBox" style="display:none; background:#f1f5f9; padding:12px; border-radius:6px; margin-bottom:12px;">
+          <div class="row">
+            <input type="password" id="geminiKeyInput" placeholder="Optional: Paste Gemini API Key..." style="flex:1; min-width:220px;" />
+            <button class="btn" onclick="saveApiKey()">Save Key</button>
+            <button class="btn-sec" onclick="clearApiKey()">Use Offline Mode</button>
+          </div>
+          <div id="apiStatus" class="hint-text" style="margin-top:6px;">Currently using Built-In Offline Maths Tutor.</div>
+        </div>
+
+        <div class="quick-chips">
+          <button class="chip" onclick="askQuick('How do I find the median?')">How do I find the median?</button>
+          <button class="chip" onclick="askQuick('HCF of 24 and 36')">HCF of 24 and 36</button>
+          <button class="chip" onclick="askQuick('LCM of 6 and 8')">LCM of 6 and 8</button>
+          <button class="chip" onclick="askQuick('How do I substitute negative numbers?')">Substituting negative numbers</button>
+          <button class="chip" onclick="askQuick('How do I factorise into single brackets?')">Factorising brackets</button>
+          <button class="chip" onclick="askQuick('List prime numbers up to 30')">Prime numbers up to 30</button>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">Hi! Ask me anything about your 16 Year 7 Maths test topics (mode, median, mean, range, time, timetables, primes, HCF, LCM, simplifying algebra, substitution, expanding, or factorising). I only answer Year 7 Maths revision questions!</div>
+        </div>
+
+        <div class="answer-row" style="margin-bottom:0;">
+          <input type="text" id="chatInput" placeholder="Ask a Year 7 Maths question..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn" onclick="sendChat()">Ask Tutor</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- UTILITY FUNCTIONS ----------
+    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = arr => arr[rand(0, arr.length - 1)];
+    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+    const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
+    const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+    const isPrime = n => {
+      if (n < 2) return false;
+      for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+      return true;
+    };
+    const getFactors = n => {
+      const f = [];
+      for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i);
+      return f;
+    };
+    const fmtTime = mins => {
+      const h = Math.floor(mins / 60) % 24;
+      const m = mins % 60;
+      return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+    };
+    const fmtTimer = sec => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    const cleanStr = s => String(s).toLowerCase().replace(/\s+/g, '').replace(/×/g, '*').replace(/−/g, '-');
+    const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function formatLinear(a, v, b) {
+      let s = '';
+      if (a === 1) s += v;
+      else if (a === -1) s += '-' + v;
+      else if (a !== 0) s += a + v;
+      if (b > 0) s += (s ? ' + ' : '') + b;
+      else if (b < 0) s += (s ? ' - ' : '-') + Math.abs(b);
+      return s || '0';
+    }
+
+    function formatTwoVar(a, v1, b, v2) {
+      let s = (a === 1 ? v1 : a + v1);
+      if (b > 0) s += ' + ' + (b === 1 ? v2 : b + v2);
+      else if (b < 0) s += ' - ' + (Math.abs(b) === 1 ? v2 : Math.abs(b) + v2);
+      return s;
+    }
+
+    // ---------- MISTAKES LOG (SAVED IN BROWSER) ----------
+    let mistakes = [];
+    try {
+      mistakes = JSON.parse(localStorage.getItem('rhys_y7_mistakes') || '[]');
+    } catch (e) { mistakes = []; }
+
+    function saveMistakes() {
+      try { localStorage.setItem('rhys_y7_mistakes', JSON.stringify(mistakes)); } catch (e) {}
+      renderMistakes();
+    }
+
+    function logMistake(topic, q, userAnswer, answerText, explain) {
+      mistakes.unshift({
+        id: Date.now() + Math.random(),
+        code: topic.code,
+        name: topic.name,
+        q,
+        userAnswer,
+        answerText,
+        explain
+      });
+      if (mistakes.length > 50) mistakes.pop();
+      saveMistakes();
+    }
+
+    function removeMistake(id) {
+      mistakes = mistakes.filter(m => m.id !== id);
+      saveMistakes();
+    }
+
+    function clearAllMistakes() {
+      mistakes = [];
+      saveMistakes();
+    }
+
+    function renderMistakes() {
+      document.getElementById('mistakeCount').textContent = mistakes.length;
+      const box = document.getElementById('mistakesList');
+      if (mistakes.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);">No mistakes logged yet! Any question you get wrong in Practice or Quick Quiz will show up here with a full step-by-step explanation.</p>`;
+        return;
+      }
+      box.innerHTML = mistakes.map(m => `
+        <div class="mistake-card">
+          <div class="controls" style="margin-bottom:8px;">
+            <span class="badge" style="margin:0;">${m.code} • ${m.name}</span>
+            <button class="btn-sec" style="padding:5px 10px; font-size:0.82rem;" onclick="removeMistake(${m.id})">Got it! Remove</button>
+          </div>
+          <div style="font-weight:600; margin-bottom:6px;">${m.q}</div>
+          <div style="font-size:0.92rem;">
+            Your answer: <strong style="color:#991b1b;">${escHtml(m.userAnswer)}</strong> &nbsp;|&nbsp;
+            Correct answer: <strong style="color:#166534;">${escHtml(m.answerText)}</strong>
+          </div>
+          <div class="mistake-steps"><strong>How to do it:</strong>\n${escHtml(m.explain)}</div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- ALL 16 SPARX TOPIC GENERATORS ----------
+    const TOPICS = [
+      {
+        code: 'M841', name: 'Find the mode of a data set',
+        generate() {
+          const mode = rand(2, 18);
+          const others = new Set();
+          while (others.size < 4) { const n = rand(1, 20); if (n !== mode) others.add(n); }
+          const arr = shuffle([mode, mode, mode, ...[...others], [...others][0]]);
+          return {
+            q: `Find the mode of this data set: ${arr.join(', ')}`,
+            hint: 'Enter a single number.',
+            check: u => cleanStr(u) === String(mode),
+            answerText: String(mode),
+            explain: `The mode is the value that appears MOST often. In [${arr.join(', ')}], the number ${mode} appears 3 times, which is m
